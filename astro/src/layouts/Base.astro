@@ -6,7 +6,7 @@ import Footer from '@chirag127/oriz-shell/Footer.astro';
 import { pwaInfo } from 'virtual:pwa-info';
 import '../styles/global.css';
 import { BASE, nav } from '../layouts';
-const { title, description } = Astro.props;
+const { title, description, hideSidebar = false } = Astro.props;
 const { groups } = await nav();
 const items = groups[0].items;
 ---
@@ -17,8 +17,8 @@ const items = groups[0].items;
     <link rel="apple-touch-icon" href={`${BASE}icons/pwa-192.png`} />
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
   </Fragment>
-  <Header slot="header" name="Oriz Tech" homeHref={BASE} badge="T" nav={[{ label: 'RSS', href: `${BASE}rss.xml` }, { label: 'About', href: `${BASE}about/` }, { label: 'Contact', href: `${BASE}contact/` }]} allLabel="All guides" />
-  <Sidebar slot="sidebar" items={items} />
+  <Header slot="header" name="Oriz Tech" homeHref={BASE} badge="T" nav={[{ label: 'RSS', href: `${BASE}rss.xml` }, { label: 'About', href: `${BASE}about/` }, { label: 'Contact', href: `${BASE}contact/` }]} allLabel="All guides" navLabel="Site" />
+  {!hideSidebar && <Sidebar slot="sidebar" items={items} label="Guide sections" />}
   <slot />
   <Footer slot="footer" name="Oriz Tech" blurb="Plain guides to phones, laptops, Wi-Fi, privacy and scam defence in India." links={items} more={[{ label: 'Blog privacy', href: `${BASE}privacy/` }]} />
   <script slot="body-end">
