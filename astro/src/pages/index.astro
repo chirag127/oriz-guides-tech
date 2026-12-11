@@ -4,7 +4,15 @@ import { BASE, nav, title } from '../layouts';
 const { posts, cats } = await nav();
 ---
 <Base title="Oriz Tech: tech guides for India" description="Plain guides to phones, laptops, Wi-Fi, backups, developer skills, privacy and scam defence in India." current={BASE}>
-<h1 class="mb-6 text-3xl font-bold">Oriz Tech</h1>
-{cats.map((c) => (<section class="mb-8"><h2 class="mb-2 text-xl font-semibold"><a href={`${BASE}${c}/`}>{title(c)}</a></h2>
-<ul class="space-y-1">{posts.filter((p) => p.data.category === c).map((p) => <li><a class="text-primary underline" href={`${BASE}${c}/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul></section>))}
+<div class="mx-auto max-w-5xl">
+<nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted-foreground"><a href="/" class="hover:text-foreground">Oriz</a> <span aria-hidden="true">&gt;</span> <span class="font-medium text-foreground">Tech guides</span></nav>
+<header class="mb-12 text-center">
+<h1 class="text-4xl font-bold tracking-tight md:text-5xl">Tech guides for India, in plain words</h1>
+<p class="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">Phones, laptops, Wi-Fi, developer skills, privacy and scam defence. No jargon, no sponsored picks.</p>
+</header>
+<div class="grid gap-4 md:grid-cols-2">
+{cats.map((c) => (<section class="rounded-xl border bg-card p-5 text-card-foreground shadow-sm"><h2 class="mb-3 text-lg font-semibold"><a class="hover:underline" href={`${BASE}${c}/`}>{title(c)}</a></h2>
+<ul class="space-y-2 text-sm">{posts.filter((p) => p.data.category === c).map((p) => <li><a class="text-muted-foreground hover:text-foreground hover:underline" href={`${BASE}${c}/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul></section>))}
+</div>
+</div>
 </Base>
