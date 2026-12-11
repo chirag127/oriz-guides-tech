@@ -12,11 +12,12 @@ const items = groups[0].items;
 ---
 <BaseLayout title={title} description={description} siteName="Oriz Tech" siteUrl="https://oriz.in/">
   <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title="Oriz Tech" href={`${BASE}rss.xml`} />
     <link rel="icon" href={`${BASE}icons/pwa-192.png`} />
     <link rel="apple-touch-icon" href={`${BASE}icons/pwa-192.png`} />
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
   </Fragment>
-  <Header slot="header" name="Oriz Tech" homeHref={BASE} badge="T" nav={[{ label: 'About', href: `${BASE}about/` }, { label: 'Contact', href: `${BASE}contact/` }]} allLabel="All guides" />
+  <Header slot="header" name="Oriz Tech" homeHref={BASE} badge="T" nav={[{ label: 'RSS', href: `${BASE}rss.xml` }, { label: 'About', href: `${BASE}about/` }, { label: 'Contact', href: `${BASE}contact/` }]} allLabel="All guides" />
   <Sidebar slot="sidebar" items={items} />
   <slot />
   <Footer slot="footer" name="Oriz Tech" blurb="Plain guides to phones, laptops, Wi-Fi, privacy and scam defence in India." links={items} more={[{ label: 'Blog privacy', href: `${BASE}privacy/` }]} />

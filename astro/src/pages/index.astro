@@ -1,18 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BASE, nav, title } from '../layouts';
+import BlogHub from '../islands/BlogHub.tsx';
+import { ShieldCheck, IndianRupee, RefreshCw, Rss } from 'lucide-react';
+import { BASE, nav, title, readMins, fmtDate } from '../layouts';
 const { posts, cats } = await nav();
+const now = Date.now();
+const data = posts.map((p) => { const d = p.data.updated ?? p.data.published; return { t: p.data.title, d: p.data.description, c: p.data.category, ct: title(p.data.category), u: `${BASE}${p.data.category}/${p.data.slug}/`, date: fmtDate(d), m: readMins(p.body), isNew: now - +d < 30 * 864e5 }; });
+const catData = cats.map((c) => ({ c, ct: title(c), n: posts.filter((p) => p.data.category === c).length }));
 ---
 <Base title="Oriz Tech: tech guides for India" description="Plain guides to phones, laptops, Wi-Fi, backups, developer skills, privacy and scam defence in India." current={BASE}>
 <div class="mx-auto max-w-5xl">
-<nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted-foreground"><a href="/" class="hover:text-foreground">Oriz</a> <span aria-hidden="true">&gt;</span> <span class="font-medium text-foreground">Tech guides</span></nav>
-<header class="mb-12 text-center">
+<nav aria-label="Breadcrumb" class="mb-6 text-sm"><ol class="flex items-center gap-1.5 text-foreground/75"><li><a href="/" class="hover:text-foreground hover:underline">Oriz</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-medium text-foreground">Tech guides</li></ol></nav>
+<header class="mb-8 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent px-4 py-8 text-center">
 <h1 class="text-4xl font-bold tracking-tight md:text-5xl">Tech guides for India, in plain words</h1>
-<p class="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">Phones, laptops, Wi-Fi, developer skills, privacy and scam defence. No jargon, no sponsored picks.</p>
+<p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-foreground/80">Phones, laptops, Wi-Fi, developer skills, privacy and scam defence. No jargon, no sponsored picks.</p>
+<ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+<li class="inline-flex items-center gap-1.5"><ShieldCheck className="size-4 text-primary" aria-hidden="true" />No sponsored picks</li>
+<li class="inline-flex items-center gap-1.5"><IndianRupee className="size-4 text-primary" aria-hidden="true" />Free forever</li>
+<li class="inline-flex items-center gap-1.5"><RefreshCw className="size-4 text-primary" aria-hidden="true" />{posts.length} guides, kept up to date</li>
+<li><a href={`${BASE}rss.xml`} class="inline-flex items-center gap-1.5 hover:underline"><Rss className="size-4 text-primary" aria-hidden="true" />RSS feed</a></li>
+</ul>
 </header>
-<div class="grid gap-4 md:grid-cols-2">
-{cats.map((c) => (<section class="rounded-xl border bg-card p-5 text-card-foreground shadow-sm"><h2 class="mb-3 text-lg font-semibold"><a class="hover:underline" href={`${BASE}${c}/`}>{title(c)}</a></h2>
-<ul class="space-y-2 text-sm">{posts.filter((p) => p.data.category === c).map((p) => <li><a class="text-muted-foreground hover:text-foreground hover:underline" href={`${BASE}${c}/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul></section>))}
-</div>
+<BlogHub client:load posts={data} cats={catData} base={BASE} />
 </div>
 </Base>
