@@ -1,18 +1,27 @@
 ---
-import Header from '@chirag127/shell/Header.astro';
-import Sidebar from '@chirag127/shell/Sidebar.astro';
-import Footer from '@chirag127/shell/Footer.astro';
+import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import { pwaInfo } from 'virtual:pwa-info';
 import '../styles/global.css';
 import { BASE, nav } from '../layouts';
-const { title, description, current } = Astro.props;
+const { title, description } = Astro.props;
 const { groups } = await nav();
+const items = groups[0].items;
 ---
-<!doctype html><html lang="en-IN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title}</title><meta name="description" content={description} /><link rel="manifest" href={`${BASE}manifest.webmanifest`} /><meta name="theme-color" content="#1d4ed8" /></head>
-<body><a href="#main" class="sr-only focus:not-sr-only">Skip to content</a><input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Show sections menu" />
-<Header title="Oriz Tech" home={BASE} />
-<div class="layout md:grid md:grid-cols-[16rem_1fr]"><Sidebar groups={groups} current={current} />
-<main id="main" class="mx-auto w-full max-w-3xl px-4 py-8"><slot /></main></div>
-<Footer name="Oriz Tech" links={[{ label: 'Home', href: BASE }, { label: 'About', href: BASE + 'about/' }, { label: 'Privacy', href: BASE + 'privacy/' }, { label: 'Contact', href: BASE + 'contact/' }]} />
-<script is:inline>if('serviceWorker' in navigator)navigator.serviceWorker.register('/read/blog/tech/sw.js',{scope:'/read/blog/tech/'});</script>
-</body></html>
+<BaseLayout title={title} description={description} siteName="Oriz Tech" siteUrl="https://oriz.in/">
+  <Fragment slot="head">
+    <link rel="icon" href={`${BASE}icons/pwa-192.png`} />
+    <link rel="apple-touch-icon" href={`${BASE}icons/pwa-192.png`} />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+  </Fragment>
+  <Header slot="header" name="Oriz Tech" homeHref={BASE} badge="T" nav={[{ label: 'About', href: `${BASE}about/` }, { label: 'Contact', href: `${BASE}contact/` }]} allLabel="All guides" />
+  <Sidebar slot="sidebar" items={items} />
+  <slot />
+  <Footer slot="footer" name="Oriz Tech" blurb="Plain guides to phones, laptops, Wi-Fi, privacy and scam defence in India." links={items} more={[{ label: 'Blog privacy', href: `${BASE}privacy/` }]} />
+  <script slot="body-end">
+    import { registerSW } from 'virtual:pwa-register';
+    registerSW({ immediate: true });
+  </script>
+</BaseLayout>
