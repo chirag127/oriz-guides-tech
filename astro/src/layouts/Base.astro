@@ -13,6 +13,6 @@ const { groups } = await nav();
 <Header title="Oriz Tech" home={BASE} />
 <div class="layout md:grid md:grid-cols-[16rem_1fr]"><Sidebar groups={groups} current={current} />
 <main id="main" class="mx-auto w-full max-w-3xl px-4 py-8"><slot /></main></div>
-<Footer name="Oriz Tech" links={[{ label: 'Home', href: BASE }]} />
+<Footer name="Oriz Tech" links={[{ label: 'Home', href: BASE }, { label: 'About', href: BASE + 'about/' }, { label: 'Privacy', href: BASE + 'privacy/' }, { label: 'Contact', href: BASE + 'contact/' }]} />
 <script is:inline>if('serviceWorker' in navigator)navigator.serviceWorker.register('/read/blog/tech/sw.js',{scope:'/read/blog/tech/'});</script>
 </body></html>

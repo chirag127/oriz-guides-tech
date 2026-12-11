@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@chirag127/shell/tokens.css";
+@source "../../node_modules/@chirag127/shell/src";
 @theme inline { --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card);
  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-border: var(--border);
  --color-primary: var(--primary); --color-accent: var(--accent); --color-sidebar: var(--sidebar); --font-sans: var(--font-sans); }
