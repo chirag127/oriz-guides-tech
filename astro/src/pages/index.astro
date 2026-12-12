@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import BlogHub from '../islands/BlogHub.tsx';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
 import { ShieldCheck, IndianRupee, RefreshCw, Rss } from 'lucide-react';
 import { BASE, nav, title, readMins, fmtDate } from '../layouts';
 const { posts, cats } = await nav();
@@ -15,10 +16,10 @@ const catData = cats.map((c) => ({ c, ct: title(c), n: posts.filter((p) => p.dat
 <h1 class="text-4xl font-bold tracking-tight md:text-5xl">Tech guides for India, in plain words</h1>
 <p class="mt-4 max-w-2xl text-balance text-lg leading-relaxed text-foreground/80">Phones, laptops, Wi-Fi, developer skills, privacy and scam defence. No jargon, no sponsored picks.</p>
 <ul class="mt-6 flex flex-wrap gap-x-3 gap-y-2 text-sm font-medium">
-<li class="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1"><ShieldCheck className="size-4 text-primary" aria-hidden="true" />No sponsored picks</li>
-<li class="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1"><IndianRupee className="size-4 text-primary" aria-hidden="true" />Free forever</li>
-<li class="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1"><RefreshCw className="size-4 text-primary" aria-hidden="true" />{posts.length} guides, kept up to date</li>
-<li><a href={`${BASE}rss.xml`} class="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1 hover:underline"><Rss className="size-4 text-primary" aria-hidden="true" />RSS feed</a></li>
+<li><Badge variant="outline" className="h-auto gap-1.5 bg-background/60 px-3 py-1 text-sm"><ShieldCheck className="size-4 text-primary" aria-hidden="true" />No sponsored picks</Badge></li>
+<li><Badge variant="outline" className="h-auto gap-1.5 bg-background/60 px-3 py-1 text-sm"><IndianRupee className="size-4 text-primary" aria-hidden="true" />Free forever</Badge></li>
+<li><Badge variant="outline" className="h-auto gap-1.5 bg-background/60 px-3 py-1 text-sm"><RefreshCw className="size-4 text-primary" aria-hidden="true" />{posts.length} guides, kept up to date</Badge></li>
+<li><Badge asChild variant="outline" className="h-auto gap-1.5 bg-background/60 px-3 py-1 text-sm hover:underline"><a href={`${BASE}rss.xml`}><Rss className="size-4 text-primary" aria-hidden="true" />RSS feed</a></Badge></li>
 </ul>
 </header>
 <BlogHub client:load posts={data} cats={catData} base={BASE} />

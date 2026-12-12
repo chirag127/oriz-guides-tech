@@ -1,4 +1,5 @@
 ---
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import Base from '../../layouts/Base.astro';
 import { BASE, nav, title } from '../../layouts';
 export async function getStaticPaths() { const { cats } = await nav(); return cats.map((category) => ({ params: { category } })); }
@@ -6,5 +7,5 @@ const { category } = Astro.params; const { posts } = await nav();
 ---
 <Base title={`${title(category)}: Oriz Tech`} description={`Guides in ${title(category)}.`} current={`${BASE}${category}/`}>
 <h1 class="mb-6 text-3xl font-bold">{title(category)}</h1>
-<ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">{posts.filter((p) => p.data.category === category).map((p) => <li><a class="block h-full rounded-lg border bg-card p-4 hover:bg-muted font-medium" href={`${BASE}${category}/${p.data.slug}/`}>{p.data.title}</a><p class="text-sm text-muted-foreground">{p.data.description}</p></li>)}</ul>
+<ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">{posts.filter((p) => p.data.category === category).map((p) => <li><Card size="sm" className="h-full hover:ring-primary"><CardContent><a class="font-medium hover:underline" href={`${BASE}${category}/${p.data.slug}/`}>{p.data.title}</a><p class="mt-1 text-sm text-muted-foreground">{p.data.description}</p></CardContent></Card></li>)}</ul>
 </Base>

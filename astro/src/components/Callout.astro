@@ -1,5 +1,6 @@
 ---
+import { Alert, AlertTitle, AlertDescription } from '@chirag127/oriz-shell/ui/alert';
 const { type = 'info', title } = Astro.props;
 const labels = { info: 'Note', note: 'Note', tip: 'Tip', warning: 'Warning' };
 ---
-<aside role="note" data-callout={type} class="rounded-xl border border-border bg-muted p-4"><p class="font-semibold">{title ?? labels[type] ?? 'Note'}</p><div class="mt-2"><slot /></div></aside>
+<Alert role="note" data-callout={type} className="mb-4 bg-muted"><AlertTitle className="font-semibold">{title ?? labels[type] ?? 'Note'}</AlertTitle><AlertDescription className="mt-2 text-foreground"><slot /></AlertDescription></Alert>
