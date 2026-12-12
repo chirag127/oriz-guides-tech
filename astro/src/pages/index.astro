@@ -8,8 +8,8 @@ const now = Date.now();
 const data = posts.map((p) => { const d = p.data.updated ?? p.data.published; return { t: p.data.title, d: p.data.description, c: p.data.category, ct: title(p.data.category), u: `${BASE}${p.data.category}/${p.data.slug}/`, date: fmtDate(d), m: readMins(p.body), ts: +d }; });
 const catData = cats.map((c) => ({ c, ct: title(c), n: posts.filter((p) => p.data.category === c).length }));
 ---
-<Base title="Oriz Tech: tech guides for India" description="Plain guides to phones, laptops, Wi-Fi, backups, developer skills, privacy and scam defence in India." current={BASE} hideSidebar>
-<div class="mx-auto max-w-6xl">
+<Base title="Oriz Tech: tech guides for India" description="Plain guides to phones, laptops, Wi-Fi, backups, developer skills, privacy and scam defence in India." current={BASE}>
+<div class="w-full">
 <nav aria-label="Breadcrumb" hidden class="mb-6 text-sm"><ol class="flex items-center gap-1.5 text-foreground/75"><li><a class="rounded-full border bg-background/60 px-3 py-1" href="/" class="hover:text-foreground hover:underline">Oriz</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-medium text-foreground">Tech guides</li></ol></nav>
 <header class="mb-8 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent px-4 py-8 md:px-8">
 <h1 class="text-4xl font-bold tracking-tight md:text-5xl">Tech guides for India, in plain words</h1>

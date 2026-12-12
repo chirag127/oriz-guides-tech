@@ -7,3 +7,7 @@
 .prose pre { overflow-x: auto; padding: 1rem; border-radius: var(--radius); }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; margin-bottom: 1rem; } .prose td, .prose th { border: 1px solid var(--border); padding: .4rem .6rem; }
 .prose img { max-width: 100%; height: auto; }
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+code, kbd, samp { font-family: var(--font-mono); }

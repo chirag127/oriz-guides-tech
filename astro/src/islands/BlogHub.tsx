@@ -21,7 +21,7 @@ export default function BlogHub({ posts, cats, base }: { posts: P[]; cats: { c: 
       {cats.map((k) => <button key={k.c} type="button" aria-pressed={cat === k.c} className={chip(cat === k.c)} onClick={() => setCat(cat === k.c ? '' : k.c)}>{k.ct} <span className="tabular-nums opacity-80">{k.n}</span></button>)}
     </div>
     {filtering ? <section aria-live="polite"><h2 className="mb-4 text-xl font-semibold">{hits.length} {hits.length === 1 ? 'guide' : 'guides'} found</h2>
-      <ul className="grid gap-4 sm:grid-cols-2">{hits.map((p) => <li key={p.u}><a href={p.u} className="block h-full rounded-xl border bg-card p-5 transition hover:border-primary hover:shadow-md"><span className="mb-2 block text-sm font-medium text-primary">{p.ct}</span><span className="mb-2 block text-lg font-semibold leading-snug">{p.t}</span><span className="mb-3 line-clamp-2 block text-foreground/80">{p.d}</span><Meta p={p} /></a></li>)}</ul>
+      <ul className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">{hits.map((p) => <li key={p.u}><a href={p.u} className="block h-full rounded-xl border bg-card p-5 transition hover:border-primary hover:shadow-md"><span className="mb-2 block text-sm font-medium text-primary">{p.ct}</span><span className="mb-2 block text-lg font-semibold leading-snug">{p.t}</span><span className="mb-3 line-clamp-2 block text-foreground/80">{p.d}</span><Meta p={p} /></a></li>)}</ul>
       {hits.length === 0 && <p className="text-foreground/80">No guide matches. Try a shorter word.</p>}</section>
     : <Sections posts={posts} cats={cats} base={base} />}
   </div>;
@@ -35,7 +35,7 @@ function Sections({ posts, cats, base }: { posts: P[]; cats: { c: string; ct: st
         {rest.slice(0, 2).map((p) => <a key={p.u} href={p.u} className="rounded-xl border bg-card p-5 transition hover:border-primary hover:shadow-md"><span className="mb-2 block text-sm font-medium text-primary">{p.ct}</span><span className="mb-2 line-clamp-2 block text-lg font-semibold leading-snug">{p.t}</span><Meta p={p} /></a>)}
       </div></section>
     <h2 className="mb-4 text-2xl font-semibold">Browse by topic</h2>
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{cats.map((k) => { const list = posts.filter((p) => p.c === k.c);
+    <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">{cats.map((k) => { const list = posts.filter((p) => p.c === k.c);
       return <section key={k.c} id={k.c} className="flex flex-col scroll-mt-32 rounded-xl border bg-card p-5 shadow-sm">
         <h3 className="mb-3 flex items-center gap-3 text-lg font-semibold"><Icon c={k.c} /><a href={`${base}${k.c}/`} className="hover:text-primary hover:underline underline-offset-4">{k.ct}</a><span className="ml-auto rounded-full bg-muted px-2.5 py-0.5 text-sm tabular-nums">{k.n}</span></h3>
         <ul className="divide-y">{list.slice(0, 3).map((p) => <li key={p.u}><a href={p.u} className="block py-2.5 hover:text-primary"><span className="block font-medium leading-snug underline-offset-4 hover:underline">{p.t}</span><span className="mt-1 block text-sm text-foreground/75">{p.date} · {p.m} min{p.isNew ? ' · New' : ''}</span></a></li>)}</ul>
