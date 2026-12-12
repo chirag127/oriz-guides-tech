@@ -1,0 +1,61 @@
+---
+import { cn } from '@chirag127/oriz-shell'
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
+import { getSidebarGroups } from '@/lib/posts.ts'
+import { BASE_PATH, withBase } from '@/lib/site.ts'
+
+interface Props {
+  category?: string
+}
+const { category = '' } = Astro.props
+const groups = await getSidebarGroups()
+const path = Astro.url.pathname.startsWith(BASE_PATH) ? Astro.url.pathname.slice(BASE_PATH.length) || '/' : Astro.url.pathname
+const navLink = (active: boolean) =>
+  cn(
+    buttonVariants({ variant: active ? 'default' : 'ghost', size: 'sm' }),
+    'h-auto w-full justify-start whitespace-normal py-1.5 text-left font-normal',
+    active && 'font-medium',
+  )
+---
+<button type="button" id="hub-drawer-open" class={cn(buttonVariants({ variant: 'outline' }), 'mb-4 gap-2 lg:hidden')} aria-controls="hub-side" aria-expanded="false">Categories</button>
+<div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
+<aside id="hub-side" aria-label="AI blog categories" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+  <div class="mb-3 flex items-center justify-between lg:hidden">
+    <span class="font-semibold">Menu</span>
+    <button type="button" id="hub-drawer-close" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Close</button>
+  </div>
+  <nav aria-label="AI hub pages" class="mb-4">
+    <ul class="grid gap-1">
+      <li><a href={withBase('/')} aria-current={path === '/' ? 'page' : undefined} class={navLink(path === '/')}>AI hub home</a></li>
+      <li><a href={withBase('/glossary/')} aria-current={path === '/glossary/' ? 'page' : undefined} class={navLink(path === '/glossary/')}>Glossary</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Categories">
+    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">Categories</p>
+    {groups.map((g) => {
+      const open = category === g.slug || path.startsWith(`/${g.slug}/`)
+      return (
+        <details class="group mb-1" open={open}>
+          <summary class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto w-full cursor-pointer justify-start whitespace-normal py-1.5 text-left')}>{g.title} <span class="text-muted-foreground">({g.count})</span></summary>
+          <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
+            <li><a href={withBase(`/${g.slug}/`)} aria-current={path === `/${g.slug}/` ? 'page' : undefined} class={navLink(path === `/${g.slug}/`)}>All {g.title}</a></li>
+            {g.items.map((i) => (
+              <li><a href={withBase(i.href)} aria-current={path === i.href ? 'page' : undefined} class={navLink(path === i.href)}>{i.title} <span class="opacity-70">({i.count})</span></a></li>
+            ))}
+          </ul>
+        </details>
+      )
+    })}
+  </nav>
+  <p class="mt-4 px-2 text-sm"><a class="underline" href="https://oriz.in/blog/">All Oriz blog hubs</a></p>
+</aside>
+<script is:inline>
+  (function () {
+    var side = document.getElementById('hub-side'), bd = document.getElementById('hub-backdrop'), o = document.getElementById('hub-drawer-open'), c = document.getElementById('hub-drawer-close')
+    if (!side || !o) return
+    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    o.addEventListener('click', function () { set(true) })
+    c.addEventListener('click', function () { set(false) })
+    bd.addEventListener('click', function () { set(false) })
+  })()
+</script>

@@ -1,0 +1,13 @@
+---
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { withBase } from '@/lib/site.ts'
+---
+<BaseLayout title="Page not found" description="This AI guide may have moved." noindex>
+  <h1 class="text-3xl font-bold tracking-tight">Page not found</h1>
+  <p class="mt-2 text-muted-foreground">This AI guide may have moved. Try search (Ctrl K), the category list or the full guide index.</p>
+  <p class="mt-4 flex flex-wrap gap-3">
+    <a href={withBase('/')} class={buttonVariants({ variant: 'default' })}>AI hub home</a>
+    <a href="https://oriz.in/blog/" class={buttonVariants({ variant: 'outline' })}>All blog hubs</a>
+  </p>
+</BaseLayout>

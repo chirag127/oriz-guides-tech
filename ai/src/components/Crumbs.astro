@@ -1,0 +1,9 @@
+---
+import CrumbsView from './views/CrumbsView.tsx'
+
+interface Props {
+  items: { title: string; href?: string }[]
+}
+const { items } = Astro.props
+---
+<CrumbsView items={items} />

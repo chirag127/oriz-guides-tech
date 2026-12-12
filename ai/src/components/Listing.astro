@@ -1,0 +1,39 @@
+---
+import { badgeVariants } from '@chirag127/oriz-shell/ui/badge'
+import { cn } from '@chirag127/oriz-shell'
+import Crumbs from './Crumbs.astro'
+import Pagination from './Pagination.astro'
+import PostGrid from './PostGrid.astro'
+import type { PostSummary } from '@/lib/blog.ts'
+import { listingHref } from '@/lib/routes.ts'
+import { withBase } from '@/lib/site.ts'
+
+interface Props {
+  title: string
+  description: string
+  crumbs: { title: string; href?: string }[]
+  base: string
+  page: number
+  totalPages: number
+  totalItems: number
+  posts: readonly PostSummary[]
+  chips?: { title: string; href: string; count: number; active?: boolean }[]
+  showCategory?: boolean
+}
+const { title, description, crumbs, base, page, totalPages, totalItems, posts, chips = [], showCategory } = Astro.props
+---
+<Crumbs items={crumbs} />
+<header class="space-y-2">
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}{page > 1 && <span class="text-muted-foreground"> (page {page})</span>}</h1>
+  <p class="text-lg text-muted-foreground">{description}</p>
+  <p class="text-sm text-muted-foreground">{totalItems} {totalItems === 1 ? 'guide' : 'guides'}</p>
+</header>
+{chips.length > 0 && (
+  <nav aria-label="Subcategories" class="mt-4 flex flex-wrap gap-2">
+    {chips.map((c) => (
+      <a href={withBase(listingHref(c.href, 1))} aria-current={c.active ? 'page' : undefined} class={cn(badgeVariants({ variant: c.active ? 'default' : 'outline' }), 'h-7 px-3 text-sm')}>{c.title} <span class="tabular-nums">({c.count})</span></a>
+    ))}
+  </nav>
+)}
+<div class="mt-6"><PostGrid posts={posts} showCategory={showCategory} /></div>
+<Pagination base={base} page={page} totalPages={totalPages} />

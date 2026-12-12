@@ -1,0 +1,14 @@
+---
+import type { PostSummary } from '@/lib/blog.ts'
+import PostCard from './PostCard.astro'
+
+interface Props {
+  posts: readonly PostSummary[]
+  showCategory?: boolean
+  min?: string
+}
+const { posts, showCategory = true, min = '24rem' } = Astro.props
+---
+<ul class="grid gap-4" style={`grid-template-columns: repeat(auto-fit, minmax(min(100%, ${min}), 1fr))`}>
+  {posts.map((p) => <PostCard post={p} showCategory={showCategory} />)}
+</ul>

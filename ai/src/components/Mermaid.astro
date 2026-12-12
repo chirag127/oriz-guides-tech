@@ -1,0 +1,35 @@
+---
+interface Props {
+  chart: string
+}
+const { chart } = Astro.props
+---
+<div class="mermaid-block not-prose my-6 overflow-x-auto rounded-lg border bg-card p-4" data-chart={chart}>
+  <pre class="whitespace-pre-wrap text-xs text-muted-foreground"><code>{chart}</code></pre>
+</div>
+<script>
+  const blocks = [...document.querySelectorAll<HTMLElement>('.mermaid-block')]
+  const dark = () => document.documentElement.classList.contains('dark')
+  let seq = 0
+  async function draw(el: HTMLElement) {
+    try {
+      const { default: mermaid } = await import('mermaid')
+      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark() ? 'dark' : 'default', fontFamily: 'ui-sans-serif, system-ui, sans-serif' })
+      const { svg } = await mermaid.render(`mmd-${seq++}`, el.dataset.chart ?? '')
+      el.innerHTML = `<div class="flex justify-center [&_svg]:h-auto [&_svg]:max-w-full">${svg}</div>`
+      el.dataset.drawn = dark() ? 'dark' : 'light'
+    } catch {
+      /* keep the diagram source visible */
+    }
+  }
+  if (blocks.length && !(window as unknown as { __mmdInit?: boolean }).__mmdInit) {
+    ;(window as unknown as { __mmdInit?: boolean }).__mmdInit = true
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); draw(e.target as HTMLElement) }
+    }, { rootMargin: '300px 0px' })
+    for (const b of blocks) io.observe(b)
+    new MutationObserver(() => {
+      for (const b of blocks) if (b.dataset.drawn && b.dataset.drawn !== (dark() ? 'dark' : 'light')) draw(b)
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  }
+</script>

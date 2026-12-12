@@ -1,0 +1,11 @@
+---
+import { resolveHubHref } from '@/lib/blog.ts'
+import { getAllSlugs } from '@/lib/posts.ts'
+import { withBase } from '@/lib/site.ts'
+
+const { href = '', ...rest } = Astro.props
+const resolved = resolveHubHref(href, new Set(await getAllSlugs()))
+const out = resolved.internal && !resolved.href.startsWith('#') && resolved.href.startsWith('/') ? withBase(resolved.href) : resolved.href
+const external = !resolved.internal && /^https?:\/\//.test(out) && !out.startsWith('https://oriz.in/')
+---
+<a href={out} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {...rest}><slot /></a>

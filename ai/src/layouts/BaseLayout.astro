@@ -1,0 +1,42 @@
+---
+import '@/styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Sidebar from '@/components/Sidebar.astro'
+import { getActiveCategories } from '@/lib/posts.ts'
+import { site, withBase } from '@/lib/site.ts'
+import { getCategory } from '@/lib/taxonomy.ts'
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+  category?: string
+  jsonLd?: Record<string, unknown>[]
+}
+const { title = `${site.name}: AI tools and automation`, description = site.description, noindex = false, category = '', jsonLd = [] } = Astro.props
+const cats = await getActiveCategories()
+const tools = cats.map((c) => ({ label: getCategory(c.slug)?.shortName ?? c.slug, href: withBase(`/${c.slug}/`) }))
+const nav = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Glossary', href: withBase('/glossary/') },
+  { label: 'All blog hubs', href: 'https://oriz.in/blog/' },
+]
+const more = [
+  { label: 'Free tools', href: 'https://oriz.in/tools/' },
+  { label: 'Privacy', href: 'https://oriz.in/legal/privacy/' },
+  { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-ai' },
+]
+---
+<Base title={title} description={description} siteName={site.name} siteUrl={site.url} jsonLd={jsonLd} noindex={noindex}>
+  <link slot="head" rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  <Header slot="header" name="Oriz AI" homeHref={withBase('/')} section="AI" nav={nav} tools={tools} />
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <Sidebar category={category} />
+    <article class="min-w-0 flex-1">
+      <slot />
+    </article>
+  </div>
+  <Footer slot="footer" name="Oriz AI Blog" blurb="India-first, source-checked guides to AI assistants, coding agents, local models and automation." sectionTitle="AI hub" links={nav} toolsTitle="Categories" tools={tools} more={more} credit="No affiliate links. Prices and offers change; check the provider before you pay." />
+</Base>

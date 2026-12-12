@@ -1,0 +1,23 @@
+---
+import { formatDisplayDate, type PostSummary } from '@/lib/blog.ts'
+import { getCategoryLabel } from '@/lib/posts.ts'
+import { withBase } from '@/lib/site.ts'
+import PostCardView from './views/PostCardView.tsx'
+
+interface Props {
+  post: PostSummary
+  showCategory?: boolean
+}
+const { post, showCategory = true } = Astro.props
+---
+<li>
+  <PostCardView
+    href={withBase(`/${post.slug}/`)}
+    title={post.title}
+    description={post.description}
+    pillar={post.type === 'pillar'}
+    categoryLabel={showCategory ? getCategoryLabel(post.category) : undefined}
+    readingMinutes={post.readingMinutes}
+    updatedLabel={formatDisplayDate(post.updated)}
+  />
+</li>

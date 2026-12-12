@@ -1,0 +1,28 @@
+---
+import Crumbs from '@/components/Crumbs.astro'
+import GlossaryCardView from '@/components/views/GlossaryCardView.tsx'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { AI_GLOSSARY } from '@/lib/glossary.ts'
+import { withBase } from '@/lib/site.ts'
+
+const entries = [...AI_GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }))
+---
+<BaseLayout title="AI glossary" description="Plain-English definitions of RAG, MCP, tokens, quantization, embeddings and other AI terms.">
+  <Crumbs items={[{ title: 'Blog', href: 'https://oriz.in/blog/' }, { title: 'AI', href: withBase('/') }, { title: 'Glossary' }]} />
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">AI glossary</h1>
+  <p class="mt-2 text-lg text-muted-foreground">Short definitions of the terms used across these guides. In a post, the first use of each term opens the same definition in a popover.</p>
+  <ul class="mt-6 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr))">
+    {entries.map((e) => (
+      <li>
+        <GlossaryCardView
+          id={e.id}
+          term={e.term}
+          aliases={e.aliases?.length ? e.aliases.join(', ') : undefined}
+          short={e.short}
+          detail={e.detail}
+          guideHref={e.learnMoreSlug ? withBase(`/${e.learnMoreSlug}/`) : undefined}
+        />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import { resolveToolLink } from '@/lib/tools.ts'
+
+interface Props {
+  app: string
+  tool: string
+  label?: string
+}
+const { app, tool, label } = Astro.props
+const def = resolveToolLink(app, tool, label)
+---
+<a href={def.href} title={def.description} class="font-medium underline decoration-primary/40 underline-offset-4 hover:decoration-primary">{def.label}</a>

@@ -1,0 +1,52 @@
+---
+import CardLinkView from '@/components/views/CardLinkView.tsx'
+import PostGrid from '@/components/PostGrid.astro'
+import Pagination from '@/components/Pagination.astro'
+import Crumbs from '@/components/Crumbs.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { paginateItems } from '@/lib/blog.ts'
+import { getActiveCategories, getAllPosts } from '@/lib/posts.ts'
+import { PAGE_SIZE, SITE_URL, site, withBase } from '@/lib/site.ts'
+import { getCategory } from '@/lib/taxonomy.ts'
+
+const posts = await getAllPosts()
+const categories = await getActiveCategories()
+const pillars = posts.filter((p) => p.type === 'pillar')
+const newest = [...posts].sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title))
+const slice = paginateItems(newest, 1, PAGE_SIZE)
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: SITE_URL, description: site.description }]
+---
+<BaseLayout title={site.name} description={site.description} jsonLd={jsonLd}>
+  <Crumbs items={[{ title: 'Blog', href: 'https://oriz.in/blog/' }, { title: 'AI' }]} />
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">AI tools and automation</h1>
+  <p class="mt-2 text-lg text-muted-foreground">{site.tagline}</p>
+  <p class="mt-1 text-sm text-muted-foreground">Every guide is written for India first, shows its sources and the date its facts were last checked. No company paid for a mention.</p>
+
+  <h2 id="categories" class="mt-8 scroll-mt-4 text-xl font-semibold">Categories</h2>
+  <ul class="mt-3 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))">
+    {categories.map(({ slug, count }) => {
+      const cat = getCategory(slug)
+      return (
+        <li>
+          <CardLinkView
+            href={withBase(`/${slug}/`)}
+            title={cat?.shortName ?? slug}
+            description={cat?.description}
+            meta={`${count} ${count === 1 ? 'guide' : 'guides'}`}
+          />
+        </li>
+      )
+    })}
+  </ul>
+
+  {pillars.length > 0 && (
+    <>
+      <h2 id="complete" class="mt-10 scroll-mt-4 text-xl font-semibold">Complete guides</h2>
+      <div class="mt-3"><PostGrid posts={pillars} /></div>
+    </>
+  )}
+
+  <h2 id="latest" class="mt-10 scroll-mt-4 text-xl font-semibold">Latest guides</h2>
+  <div class="mt-3"><PostGrid posts={slice.items} /></div>
+  <Pagination base="/" page={1} totalPages={slice.totalPages} />
+</BaseLayout>

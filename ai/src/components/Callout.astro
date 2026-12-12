@@ -1,0 +1,20 @@
+---
+import CalloutView from './views/CalloutView.tsx'
+
+interface Props {
+  type?: string
+  title?: string
+}
+const { type = 'note', title } = Astro.props
+const tone: Record<string, string> = {
+  note: 'border-sky-500/50 bg-sky-500/10',
+  info: 'border-sky-500/50 bg-sky-500/10',
+  tip: 'border-emerald-500/50 bg-emerald-500/10',
+  idea: 'border-emerald-500/50 bg-emerald-500/10',
+  warning: 'border-amber-500/60 bg-amber-500/10',
+  warn: 'border-amber-500/60 bg-amber-500/10',
+  error: 'border-red-500/60 bg-red-500/10',
+  success: 'border-emerald-500/50 bg-emerald-500/10',
+}
+---
+<CalloutView title={title} tone={tone[type] ?? tone.note}><slot /></CalloutView>

@@ -1,0 +1,25 @@
+---
+import { getGlossaryEntry } from '@/lib/glossary.ts'
+import { withBase } from '@/lib/site.ts'
+
+interface Props {
+  id: string
+}
+const { id } = Astro.props
+const entry = getGlossaryEntry(id)
+const popoverId = `glossary-${id}`
+---
+{entry ? (
+  <>
+    <button type="button" popovertarget={popoverId} class="cursor-help rounded-sm underline decoration-dotted decoration-muted-foreground underline-offset-4 hover:decoration-foreground"><slot /></button>
+    <span id={popoverId} popover="auto" class="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg backdrop:bg-black/30">
+      <strong class="block text-base">{entry.term}</strong>
+      <span class="mt-1 block">{entry.short}</span>
+      <span class="mt-2 block text-muted-foreground">{entry.detail}</span>
+      <span class="mt-3 flex flex-wrap gap-3">
+        {entry.learnMoreSlug && <a href={withBase(`/${entry.learnMoreSlug}/`)} class="font-medium underline underline-offset-4">Read the guide</a>}
+        <a href={withBase(`/glossary/#${entry.id}`)} class="underline underline-offset-4">Glossary</a>
+      </span>
+    </span>
+  </>
+) : <slot />}
