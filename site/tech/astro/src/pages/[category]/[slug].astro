@@ -2,15 +2,18 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { BASE } from '../../layouts';
+import { extractChecklist, relatedFor } from '../../lib/guide';
 import Callout from '../../components/Callout.astro'; import NotAdvice from '../../components/NotAdvice.astro';
 import ToolLink from '../../components/ToolLink.astro'; import Chart from '../../components/Chart.astro';
 import Term from '../../components/Term.astro'; import Mermaid from '../../components/Mermaid.astro';
 export async function getStaticPaths() { return (await getCollection('posts')).map((p) => ({ params: { category: p.data.category, slug: p.data.slug }, props: { p } })); }
 const { p } = Astro.props; const { Content } = await render(p);
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const sources = p.data.sources.map((u) => ({ label: host(u), href: u }));
+const checklist = extractChecklist(p.body ?? '');
+const related = relatedFor(p, await getCollection('posts')).map((r) => ({ title: r.data.title, href: `${BASE}${r.data.category}/${r.data.slug}/`, description: r.data.description }));
 ---
-<Base title={`${p.data.title}: Oriz Tech`} description={p.data.description} current={`${BASE}${p.data.category}/`}>
+<Base title={`${p.data.title}: Oriz Tech`} description={p.data.description} summary={p.data.tldr || p.data.description} checklist={checklist} sources={sources} related={related}>
 <article class="prose"><h1 class="mb-4 text-3xl font-bold">{p.data.title}</h1>
-{p.data.tldr && <Callout type="tip" title="Short answer"><p>{p.data.tldr}</p></Callout>}
 <Content components={{ Callout, NotAdvice, ToolLink, Chart, Term, Mermaid }} />
-{p.data.sources.length > 0 && <><h2>Sources</h2><ul>{p.data.sources.map((s) => <li><a href={s} rel="noopener noreferrer">{s}</a></li>)}</ul></>}
 </article></Base>

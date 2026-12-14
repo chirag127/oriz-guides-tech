@@ -1,7 +1,6 @@
 ---
 import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
 import Listing from '@/components/Listing.astro'
-import PostCard from '@/components/PostCard.astro'
 import NoticeView from '@/components/views/NoticeView.tsx'
 import Callout from '@/components/Callout.astro'
 import Chart from '@/components/Chart.astro'
@@ -98,8 +97,12 @@ const sourceLabel = (u: string) => {
     return `${p.hostname.replace(/^www\./, '')}${pp === '/' ? '' : pp}`
   } catch { return u }
 }
+const guideSummary = post?.summary.tldr || post?.summary.description
+const guideChecklist = post?.checklist ?? []
+const guideSources = (post?.summary.sources ?? []).map((u) => ({ label: sourceLabel(u), href: u }))
+const guideRelated = related.map((r) => ({ title: r.title, href: withBase(`/${r.slug}/`), description: r.description }))
 ---
-<BaseLayout title={`${title} | ${site.name}`} description={description} category={category} jsonLd={jsonLd}>
+<BaseLayout title={`${title} | ${site.name}`} description={description} category={category} jsonLd={jsonLd} summary={guideSummary} checklist={guideChecklist} sources={guideSources} related={guideRelated}>
   {post ? (
     <div class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_15rem]">
       <div class="min-w-0">
@@ -121,9 +124,6 @@ const sourceLabel = (u: string) => {
             text={`This guide covers money or legal rules. It is general information, not financial, tax or legal advice. Facts were last checked on ${formatDisplayDate(post.summary.lastChecked)}; confirm on the official source before you act.`}
           />
         )}
-        <aside aria-label="TL;DR" class="mt-5">
-          <NoticeView title="TL;DR" text={post.summary.tldr} className="bg-muted/50" />
-        </aside>
         {toc.length > 0 && (
           <Card size="sm" className="mt-5 xl:hidden">
             <CardContent>
@@ -135,20 +135,6 @@ const sourceLabel = (u: string) => {
           </Card>
         )}
         <div class="prose mt-8"><post.Content components={components} /></div>
-        {post.summary.sources.length > 0 && (
-          <section aria-labelledby="sources-heading" class="mt-10">
-            <h2 id="sources-heading" class="text-xl font-semibold">Sources</h2>
-            <ol class="mt-2 list-decimal space-y-1 pl-6 text-sm">
-              {post.summary.sources.map((s) => <li><a href={s} target="_blank" rel="noopener noreferrer" class="break-words underline underline-offset-4">{sourceLabel(s)}</a></li>)}
-            </ol>
-          </section>
-        )}
-        {related.length > 0 && (
-          <section aria-labelledby="related-heading" class="mt-10">
-            <h2 id="related-heading" class="text-xl font-semibold">Related guides</h2>
-            <ul class="mt-3 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr))">{related.map((r) => <PostCard post={r} />)}</ul>
-          </section>
-        )}
       </div>
       {toc.length > 0 && (
         <aside class="hidden xl:block" aria-label="On this page">

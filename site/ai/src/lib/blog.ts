@@ -176,6 +176,42 @@ export function extractFaqsFromMarkdown(rawMarkdown: string): FaqItem[] {
 }
 
 /**
+ * Returns the items of the post's own checklist: the list under the first `##` heading
+ * that contains the word "checklist". Returns an empty array when the post has none,
+ * so nothing is ever invented.
+ */
+export function extractChecklistFromMarkdown(rawMarkdown: string): string[] {
+  const lines = rawMarkdown.replace(/\r\n/g, '\n').split('\n');
+  const items: string[] = [];
+  let inSection = false;
+  let inFence = false;
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    if (/^##\s+/.test(line)) {
+      if (inSection) break;
+      inSection = /^##\s+.*\bchecklist\b/i.test(line);
+      continue;
+    }
+    if (!inSection) continue;
+    const m = /^\s{0,3}(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?(.+)$/.exec(line);
+    if (!m?.[1]) continue;
+    const text = m[1]
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text) items.push(text);
+  }
+  return items;
+}
+
+/**
  * Resolves markdown links inside posts so in-hub links work under basePath `/blog/ai`
  * both on `workers.dev` previews and on `oriz.in/blog/ai/`.
  */

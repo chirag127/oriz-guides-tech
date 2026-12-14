@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   estimateReadingMinutes,
+  extractChecklistFromMarkdown,
   extractFaqsFromMarkdown,
   findRelatedPosts,
   normalizeDate,
@@ -128,5 +129,16 @@ describe('resolveHubHref', () => {
   it('keeps external links and hashes', () => {
     expect(resolveHubHref('https://example.com/', slugs).internal).toBe(false);
     expect(resolveHubHref('#faq', slugs)).toEqual({ href: '#faq', internal: true });
+  });
+});
+
+describe('extractChecklistFromMarkdown', () => {
+  it('returns the list items under a checklist heading only', () => {
+    const md =
+      '## Intro\n\n- not this\n\n## A launch checklist\n\n1. First **thing**\n2. [Second](https://x.y) thing\n- [ ] Third\n\n## After\n\n- nope\n';
+    expect(extractChecklistFromMarkdown(md)).toEqual(['First thing', 'Second thing', 'Third']);
+  });
+  it('returns nothing when the post has no checklist', () => {
+    expect(extractChecklistFromMarkdown('## Intro\n\n- a\n- b\n')).toEqual([]);
   });
 });

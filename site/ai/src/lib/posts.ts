@@ -1,6 +1,7 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import {
   estimateReadingMinutes,
+  extractChecklistFromMarkdown,
   extractFaqsFromMarkdown,
   findRelatedPosts,
   normalizeDate,
@@ -65,7 +66,13 @@ export async function getLoadedPost(slug: string) {
   const summary = summaries.find((p) => p.slug === slug);
   if (!entry || !summary) return null;
   const { Content, headings } = await render(entry);
-  return { summary, Content, headings, faqs: extractFaqsFromMarkdown(entry.body ?? '') };
+  return {
+    summary,
+    Content,
+    headings,
+    faqs: extractFaqsFromMarkdown(entry.body ?? ''),
+    checklist: extractChecklistFromMarkdown(entry.body ?? ''),
+  };
 }
 
 export async function getRelatedForPost(post: PostSummary, limit = 4): Promise<readonly PostSummary[]> {
