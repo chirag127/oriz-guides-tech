@@ -33,7 +33,7 @@ generated:
 ## Links in posts
 
 - `resolveHubHref` (`lib/blog.ts`): `/blog/<slug>/` for a slug in this hub becomes an in-hub link; `/blog/ai/...` becomes an in-hub link; any other root path becomes absolute `https://oriz.in/...` (other hubs).
-- `ToolLink` resolves `app/tool` ids from `lib/tools.ts` to `https://oriz.in/<app>/<tool>/` (PDF text uses `/pdf/extract-text/`).
+- `ToolLink` resolves `app/tool` ids from `lib/tools.ts` to `https://oriz.in/<app>/<tool>/` (PDF text uses `/tools/files/pdf-to-text/`).
 
 ## UI
 

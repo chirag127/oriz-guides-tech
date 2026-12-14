@@ -14,7 +14,7 @@ const TOOL_CATALOG: Record<string, Omit<ToolDef, 'app' | 'tool'>> = {
   },
   'documents/pdf-text': {
     label: 'Extract Text from PDF',
-    href: 'https://oriz.in/pdf/extract-text/',
+    href: 'https://oriz.in/tools/files/pdf-to-text/',
     description: 'Pull raw text out of a PDF locally on your device.',
   },
   'images/alt-text': {
