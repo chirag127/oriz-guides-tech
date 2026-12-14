@@ -24,7 +24,7 @@ const TOOL_CATALOG: Record<string, Omit<ToolDef, 'app' | 'tool'>> = {
   },
   'images/bg-remove': {
     label: 'Free Background Remover',
-    href: 'https://oriz.in/images/bg-remove/',
+    href: 'https://oriz.in/tools/images/remove-background/',
     description: 'Remove photo backgrounds in your browser with no upload.',
   },
   'images/ocr': {
@@ -44,22 +44,22 @@ const TOOL_CATALOG: Record<string, Omit<ToolDef, 'app' | 'tool'>> = {
   },
   'text/dictate': {
     label: 'Browser Speech to Text',
-    href: 'https://oriz.in/text/dictate/',
+    href: 'https://oriz.in/tools/audio/speech-to-text/',
     description: 'Dictate or transcribe audio right in your browser.',
   },
   'text/rewrite': {
     label: 'Text Rewriter',
-    href: 'https://oriz.in/text/rewrite/',
+    href: 'https://oriz.in/tools/ai/rewrite/',
     description: 'Rewrite tone and clarity with keyless or local AI.',
   },
   'text/summarize': {
     label: 'Text Summariser',
-    href: 'https://oriz.in/text/summarize/',
+    href: 'https://oriz.in/tools/ai/summarize/',
     description: 'Summarise long notes or articles in your browser.',
   },
   'text/translate': {
     label: 'Indian-Language Translator',
-    href: 'https://oriz.in/text/translate/',
+    href: 'https://oriz.in/tools/ai/translate/',
     description: 'Translate text using Chrome built-in AI or your chosen provider.',
   },
 };

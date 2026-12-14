@@ -56,7 +56,7 @@ describe('remarkGlossary', () => {
 
 describe('resolveToolLink', () => {
   it('resolves known tools and falls back for unknown ones', () => {
-    expect(resolveToolLink('text', 'summarize').href).toBe('https://oriz.in/text/summarize/');
+    expect(resolveToolLink('text', 'summarize').href).toBe('https://oriz.in/tools/ai/summarize/');
     expect(resolveToolLink('foo', 'bar').href).toBe('https://oriz.in/foo/bar/');
     expect(resolveToolLink('text', 'rewrite', 'Rewrite it').label).toBe('Rewrite it');
   });
