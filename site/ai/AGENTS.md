@@ -12,7 +12,7 @@ The AI tools and automation blog hub at `oriz.in/blog/ai/`. Read `okf/index.md` 
 
 ## Stack
 
-- Astro 7 static site, `base: '/blog/ai'`, MDX content collection in `content/`, Tailwind v4, shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../oriz-kit).
+- Astro 7 static site, `base: '/blog/ai'`, MDX content collection in `content/`, Tailwind v4, shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../../../../../../../oriz-misc/subs/oriz-kit).
 - Build with npm, not pnpm: `npm install --legacy-peer-deps && npm run build`. Output goes to `dist/`. Assets-only Cloudflare Worker `oriz-blog-ai`.
 
 ## Commands
